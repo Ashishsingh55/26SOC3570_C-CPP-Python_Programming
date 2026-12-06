@@ -1,0 +1,155 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base Class 1
+class PersonalDetails {
+protected:
+    string name;
+    int age;
+    string gender;
+
+public:
+    PersonalDetails(string n, int a, string g) {
+        name = n;
+        age = a;
+        gender = g;
+    }
+
+    void displayPersonal() {
+        cout << "\nName: " << name;
+        cout << "\nAge: " << age;
+        cout << "\nGender: " << gender << endl;
+    }
+};
+
+// Base Class 2
+class SalaryDetails {
+protected:
+    float basicSalary, allowance, deduction;
+
+public:
+    SalaryDetails(float b, float a, float d) {
+        basicSalary = b;
+        allowance = a;
+        deduction = d;
+    }
+
+    float calculateSalary() {
+        return basicSalary + allowance - deduction;
+    }
+
+    void displaySalary() {
+        cout << "Basic Salary: " << basicSalary << endl;
+        cout << "Allowance: " << allowance << endl;
+        cout << "Deduction: " << deduction << endl;
+        cout << "Net Salary: " << calculateSalary() << endl;
+    }
+};
+
+// Multiple Inheritance
+class Employee : public PersonalDetails, public SalaryDetails {
+private:
+    int employeeId;
+    string department;
+
+public:
+    Employee(string n, int a, string g,
+             float b, float al, float d,
+             int id, string dept)
+        : PersonalDetails(n, a, g),
+          SalaryDetails(b, al, d) {
+
+        employeeId = id;
+        department = dept;
+    }
+
+    void displayEmployee() {
+        cout << "\n--- Employee Details ---" << endl;
+        cout << "Employee ID: " << employeeId << endl;
+        cout << "Department: " << department << endl;
+
+        displayPersonal();
+        displaySalary();
+    }
+};
+
+// Abstract Class
+class Shape {
+protected:
+    string color;
+
+public:
+    Shape(string c) {
+        color = c;
+    }
+
+    virtual void draw() = 0;
+    virtual float area() = 0;
+
+    virtual ~Shape() {}
+};
+
+// Circle Class
+class Circle : public Shape {
+private:
+    float radius;
+
+public:
+    Circle(string c, float r) : Shape(c) {
+        radius = r;
+    }
+
+    void draw() override {
+        cout << "\nDrawing Circle with color: "
+             << color << endl;
+    }
+
+    float area() override {
+        return 3.14 * radius * radius;
+    }
+};
+
+// Rectangle Class
+class Rectangle : public Shape {
+private:
+    float length, width;
+
+public:
+    Rectangle(string c, float l, float w)
+        : Shape(c) {
+        length = l;
+        width = w;
+    }
+
+    void draw() override {
+        cout << "\nDrawing Rectangle with color: "
+             << color << endl;
+    }
+
+    float area() override {
+        return length * width;
+    }
+};
+
+// Main Function
+int main() {
+
+    Employee emp("Rahul", 21, "Male",
+                 50000, 10000, 5000,
+                 101, "IT");
+
+    emp.displayEmployee();
+
+    Circle c("Red", 5);
+    Rectangle r("Blue", 10, 6);
+
+    c.draw();
+    cout << "Circle Area: " << c.area() << endl;
+
+    r.draw();
+    cout << "Rectangle Area: " << r.area() << endl;
+
+    return 0;
+}
