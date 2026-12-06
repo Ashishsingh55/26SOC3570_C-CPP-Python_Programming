@@ -1,0 +1,113 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Class Template
+template <class T>
+class Calculator {
+private:
+    T a, b;
+
+public:
+    Calculator(T x, T y) {
+        a = x;
+        b = y;
+    }
+
+    T add() {
+        return a + b;
+    }
+
+    T subtract() {
+        return a - b;
+    }
+
+    T multiply() {
+        return a * b;
+    }
+
+    T divide() {
+        if (b == 0)
+            throw "Division by zero!";
+        return a / b;
+    }
+
+    T larger() {
+        return (a > b) ? a : b;
+    }
+
+    T smaller() {
+        return (a < b) ? a : b;
+    }
+
+    void display() {
+        cout << "\nValue 1: " << a << endl;
+        cout << "Value 2: " << b << endl;
+        cout << "Addition: " << add() << endl;
+        cout << "Subtraction: " << subtract() << endl;
+        cout << "Multiplication: " << multiply() << endl;
+
+        try {
+            cout << "Division: " << divide() << endl;
+        }
+        catch (const char* msg) {
+            cout << msg << endl;
+        }
+
+        cout << "Larger: " << larger() << endl;
+        cout << "Smaller: " << smaller() << endl;
+    }
+};
+
+// Template Specialization for String
+template <>
+class Calculator<string> {
+private:
+    string a, b;
+
+public:
+    Calculator(string x, string y) {
+        a = x;
+        b = y;
+    }
+
+    string add() {
+        return a + b;
+    }
+
+    string larger() {
+        return (a > b) ? a : b;
+    }
+
+    string smaller() {
+        return (a < b) ? a : b;
+    }
+
+    void display() {
+        cout << "\nValue 1: " << a << endl;
+        cout << "Value 2: " << b << endl;
+        cout << "Concatenation: " << add() << endl;
+        cout << "Larger: " << larger() << endl;
+        cout << "Smaller: " << smaller() << endl;
+    }
+};
+
+// Main Function
+int main() {
+
+    Calculator<int> c1(10, 5);
+    cout << "--- Integer Calculator ---" << endl;
+    c1.display();
+
+    Calculator<float> c2(3.14, 2.71);
+    cout << "\n--- Float Calculator ---" << endl;
+    c2.display();
+
+    Calculator<string> c3("Hello ", "World");
+    cout << "\n--- String Calculator ---" << endl;
+    c3.display();
+
+    return 0;
+}
+

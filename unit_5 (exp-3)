@@ -1,0 +1,142 @@
+
+#include <iostream>
+#include <string>
+#include <exception>
+using namespace std;
+
+// User Defined Exceptions
+class NegativeBalanceException : public exception {
+public:
+    const char* what() const noexcept override {
+        return "Balance cannot be negative!";
+    }
+};
+
+class InsufficientFundsException : public exception {
+public:
+    const char* what() const noexcept override {
+        return "Insufficient funds!";
+    }
+};
+
+class InvalidAmountException : public exception {
+public:
+    const char* what() const noexcept override {
+        return "Invalid amount!";
+    }
+};
+
+class DivideByZeroException : public exception {
+public:
+    const char* what() const noexcept override {
+        return "Division by zero is not allowed!";
+    }
+};
+
+// Bank Account Class
+class BankAccount {
+private:
+    string name;
+    int accountNumber;
+    double balance;
+
+public:
+    BankAccount(string n, int num, double b) {
+        name = n;
+        accountNumber = num;
+
+        if (b < 0)
+            throw NegativeBalanceException();
+
+        balance = b;
+    }
+
+    void deposit(double amount) {
+        if (amount <= 0)
+            throw InvalidAmountException();
+
+        balance += amount;
+        cout << "Deposited: " << amount << endl;
+    }
+
+    void withdraw(double amount) {
+        if (amount <= 0)
+            throw InvalidAmountException();
+
+        if (amount > balance)
+            throw InsufficientFundsException();
+
+        balance -= amount;
+        cout << "Withdrawn: " << amount << endl;
+    }
+
+    void display() {
+        cout << "\nAccount Holder: " << name << endl;
+        cout << "Account Number: " << accountNumber << endl;
+        cout << "Balance: " << balance << endl;
+    }
+};
+
+// Division Function
+double divide(double a, double b) {
+    if (b == 0)
+        throw DivideByZeroException();
+
+    return a / b;
+}
+
+// Transaction Function
+void processTransaction(BankAccount &acc,
+                        double amount, int type) {
+    try {
+        if (type == 1)
+            acc.deposit(amount);
+        else if (type == 2)
+            acc.withdraw(amount);
+        else
+            cout << "Invalid transaction type!" << endl;
+    }
+    catch (const InvalidAmountException &e) {
+        cout << "Amount Error: " << e.what() << endl;
+    }
+    catch (const InsufficientFundsException &e) {
+        cout << "Funds Error: " << e.what() << endl;
+    }
+    catch (const exception &e) {
+        cout << "Error: " << e.what() << endl;
+    }
+}
+
+// Main Function
+int main() {
+
+    cout << "--- Division by Zero ---" << endl;
+
+    try {
+        cout << divide(10, 2) << endl;
+        cout << divide(10, 0) << endl;
+    }
+    catch (const DivideByZeroException &e) {
+        cout << e.what() << endl;
+    }
+
+    cout << "\n--- Bank Account ---" << endl;
+
+    try {
+        BankAccount acc("Rahul", 1001, 5000);
+
+        acc.display();
+
+        processTransaction(acc, 2000, 1);
+        processTransaction(acc, 1000, 2);
+        processTransaction(acc, 10000, 2);
+        processTransaction(acc, -500, 1);
+
+        acc.display();
+    }
+    catch (const NegativeBalanceException &e) {
+        cout << e.what() << endl;
+    }
+
+    return 0;
+}

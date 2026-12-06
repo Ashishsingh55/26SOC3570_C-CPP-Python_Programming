@@ -1,0 +1,105 @@
+
+#include <iostream>
+using namespace std;
+
+// Function Overloading
+class Calculator {
+public:
+    int add(int a, int b) {
+        return a + b;
+    }
+
+    double add(double a, double b) {
+        return a + b;
+    }
+
+    int add(int a, int b, int c) {
+        return a + b + c;
+    }
+};
+
+// Operator Overloading
+class Distance {
+private:
+    int feet, inches;
+
+public:
+    Distance(int f = 0, int i = 0) {
+        feet = f + i / 12;
+        inches = i % 12;
+    }
+
+    // Overload + operator
+    Distance operator+(Distance d) {
+        int total = feet * 12 + inches
+                  + d.feet * 12 + d.inches;
+
+        return Distance(0, total);
+    }
+
+    // Overload - operator
+    Distance operator-(Distance d) {
+        int total1 = feet * 12 + inches;
+        int total2 = d.feet * 12 + d.inches;
+
+        int diff = total1 - total2;
+
+        if (diff < 0)
+            diff = -diff;
+
+        return Distance(0, diff);
+    }
+
+    // Overload == operator
+    bool operator==(Distance d) {
+        return (feet == d.feet &&
+                inches == d.inches);
+    }
+
+    // Display function
+    void display() {
+        cout << feet << " feet "
+             << inches << " inches" << endl;
+    }
+};
+
+int main() {
+
+    Calculator c;
+
+    cout << "Addition of integers: "
+         << c.add(5, 3) << endl;
+
+    cout << "Addition of decimals: "
+         << c.add(5.5, 3.2) << endl;
+
+    cout << "Addition of three numbers: "
+         << c.add(5, 3, 2) << endl;
+
+    Distance d1(5, 8);
+    Distance d2(3, 6);
+
+    Distance d3 = d1 + d2;
+    Distance d4 = d1 - d2;
+
+    cout << "\nDistance 1: ";
+    d1.display();
+
+    cout << "Distance 2: ";
+    d2.display();
+
+    cout << "Addition: ";
+    d3.display();
+
+    cout << "Subtraction: ";
+    d4.display();
+
+    cout << "Equality: ";
+
+    if (d1 == d2)
+        cout << "True";
+    else
+        cout << "False";
+
+    return 0;
+}

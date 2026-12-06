@@ -1,0 +1,125 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Base Abstract Class
+class Employee {
+protected:
+    int id;
+    string name;
+    float salary;
+
+public:
+    Employee(int i, string n, float s) {
+        id = i;
+        name = n;
+        salary = s;
+    }
+
+    virtual float calculateSalary() = 0;
+    virtual void displayInfo() = 0;
+
+    void setSalary(float s) {
+        salary = s;
+    }
+
+    Employee* setName(string n) {
+        this->name = n;
+        return this;
+    }
+
+    Employee* setId(int i) {
+        this->id = i;
+        return this;
+    }
+
+    virtual ~Employee() {}
+};
+
+// Permanent Employee
+class PermanentEmployee : public Employee {
+private:
+    float bonus, allowance;
+
+public:
+    PermanentEmployee(int i, string n, float s,
+                      float b, float a)
+        : Employee(i, n, s) {
+        bonus = b;
+        allowance = a;
+    }
+
+    float calculateSalary() override {
+        return salary + bonus + allowance;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Permanent Employee ---" << endl;
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Basic Salary: " << salary << endl;
+        cout << "Bonus: " << bonus << endl;
+        cout << "Allowance: " << allowance << endl;
+        cout << "Total Salary: "
+             << calculateSalary() << endl;
+    }
+};
+
+// Contract Employee
+class ContractEmployee : public Employee {
+private:
+    int hours;
+    float rate;
+
+public:
+    ContractEmployee(int i, string n, float s,
+                     int h, float r)
+        : Employee(i, n, s) {
+        hours = h;
+        rate = r;
+    }
+
+    float calculateSalary() override {
+        return hours * rate;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Contract Employee ---" << endl;
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Hours Worked: " << hours << endl;
+        cout << "Hourly Rate: " << rate << endl;
+        cout << "Total Salary: "
+             << calculateSalary() << endl;
+    }
+};
+
+// Main Function
+int main() {
+
+    PermanentEmployee p(101, "Rahul", 50000,
+                        10000, 5000);
+
+    ContractEmployee c(102, "Amit", 0,
+                       100, 200);
+
+    p.displayInfo();
+    c.displayInfo();
+
+    // Using this pointer
+    cout << "\n--- Updating Employee ---" << endl;
+
+    p.setId(103)->setName("Rahul Kumar");
+    p.setSalary(60000);
+
+    p.displayInfo();
+
+    // Runtime Polymorphism
+    cout << "\n--- Runtime Polymorphism ---" << endl;
+
+    Employee *emp = &p;
+    emp->displayInfo();
+
+    return 0;
+}

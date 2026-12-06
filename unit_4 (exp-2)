@@ -1,0 +1,106 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+// Abstract Base Class
+class Shape {
+protected:
+    string color;
+
+public:
+    Shape(string c) {
+        color = c;
+    }
+
+    virtual void draw() = 0;
+    virtual float area() = 0;
+    virtual float perimeter() = 0;
+
+    virtual void displayInfo() {
+        cout << "Color: " << color << endl;
+        cout << "Area: " << area() << endl;
+        cout << "Perimeter: " << perimeter() << endl;
+    }
+
+    virtual ~Shape() {}
+};
+
+// Circle Class
+class Circle : public Shape {
+private:
+    float radius;
+
+public:
+    Circle(string c, float r) : Shape(c) {
+        radius = r;
+    }
+
+    void draw() override {
+        cout << "Drawing Circle" << endl;
+    }
+
+    float area() override {
+        return 3.14 * radius * radius;
+    }
+
+    float perimeter() override {
+        return 2 * 3.14 * radius;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Circle Details ---" << endl;
+        Shape::displayInfo();
+        cout << "Radius: " << radius << endl;
+    }
+};
+
+// Square Class
+class Square : public Shape {
+private:
+    float side;
+
+public:
+    Square(string c, float s) : Shape(c) {
+        side = s;
+    }
+
+    void draw() override {
+        cout << "Drawing Square" << endl;
+    }
+
+    float area() override {
+        return side * side;
+    }
+
+    float perimeter() override {
+        return 4 * side;
+    }
+
+    void displayInfo() override {
+        cout << "\n--- Square Details ---" << endl;
+        Shape::displayInfo();
+        cout << "Side: " << side << endl;
+    }
+};
+
+// Processing Shape
+void processShape(Shape *s) {
+    s->draw();
+    s->displayInfo();
+}
+
+// Main Function
+int main() {
+
+    Circle c("Red", 5);
+    Square s("Blue", 4);
+
+    Shape *ptr1 = &c;
+    Shape *ptr2 = &s;
+
+    processShape(ptr1);
+    processShape(ptr2);
+
+    return 0;
+}

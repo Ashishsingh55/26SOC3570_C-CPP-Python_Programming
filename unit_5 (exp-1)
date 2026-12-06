@@ -1,0 +1,74 @@
+
+#include <iostream>
+using namespace std;
+
+// Find Maximum
+template <class T>
+T findMax(T a, T b) {
+    return (a > b) ? a : b;
+}
+
+// Find Minimum
+template <class T>
+T findMin(T a, T b) {
+    return (a < b) ? a : b;
+}
+
+// Swap Values
+template <class T>
+void swapValues(T &a, T &b) {
+    T temp = a;
+    a = b;
+    b = temp;
+}
+
+// Find Maximum of Three Numbers
+template <class T>
+T findMax3(T a, T b, T c) {
+    T max = a;
+
+    if (b > max)
+        max = b;
+
+    if (c > max)
+        max = c;
+
+    return max;
+}
+
+// Find Minimum of Three Numbers
+template <class T>
+T findMin3(T a, T b, T c) {
+    T min = a;
+
+    if (b < min)
+        min = b;
+
+    if (c < min)
+        min = c;
+
+    return min;
+}
+
+int main() {
+
+    int a = 10, b = 20;
+
+    cout << "Integer Values: " << a << ", " << b << endl;
+    cout << "Maximum: " << findMax(a, b) << endl;
+    cout << "Minimum: " << findMin(a, b) << endl;
+
+    swapValues(a, b);
+
+    cout << "After Swap: " << a << ", " << b << endl;
+
+    float x = 3.14, y = 2.71, z = 4.2;
+
+    cout << "\nFloat Values: "
+         << x << ", " << y << ", " << z << endl;
+
+    cout << "Maximum: " << findMax3(x, y, z) << endl;
+    cout << "Minimum: " << findMin3(x, y, z) << endl;
+
+    return 0;
+}
